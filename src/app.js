@@ -58,7 +58,6 @@ app.use(
 app.use(noSqlSanitizer);
 
 // 3. Montaje de rutas de la feature
-console.log(menuRoutes);
 app.use("/api/menu-opciones", menuRoutes);
 app.use("/api/campanas", campanaRoutes);
 app.use("/api/auth", authRoutes);
