@@ -123,7 +123,7 @@
       "icon": "fa-solid fa-house"
     },
     {
-      "id": "46",
+      "id": "50",
       "parent": "0",
       "depth": 1,
       "name": "Betterware Account",
@@ -167,7 +167,7 @@
       "campaign": "Cuenta Broxel Dev"
     },
     {
-      "id": "50",
+      "id": "46",
       "parent": "0",
       "depth": 0,
       "name": "root",

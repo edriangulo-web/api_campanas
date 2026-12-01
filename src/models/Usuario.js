@@ -278,9 +278,15 @@ async function actualizarSesionLogin(id, datosSesion) {
   return respuesta.numAffected >= 1 ? true : false;
 }
 
+async function consultarSesionLogin(session){
+  const usuario = await db.findOneAsync({ _id: session.sub, tokenVersion: session.tokenVersion });
+  return usuario;
+}
+
 module.exports = {
   mapUsuarios,
   reemplazarUsuarios,
   validarUsuario,
-  actualizarSesionLogin
+  actualizarSesionLogin,
+  consultarSesionLogin
 };
