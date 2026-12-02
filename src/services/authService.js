@@ -91,6 +91,13 @@ async function login(username, password) {
   return response;
 }
 
+
+/**
+ * Refresca el token de autenticación.
+ * @param {string} token
+ * @param {string} incomingRefreshToken
+ * @returns {Promise<LoginResponse>}
+ */
 async function refreshToken(token, incomingRefreshToken) {
   // 1. Verificar firma del token aunque ya esté expirado
   const claims = jwt.verify(token, SECRET, { ignoreExpiration: true });
@@ -155,6 +162,11 @@ async function refreshToken(token, incomingRefreshToken) {
   return response;
 }
 
+
+/**
+ * Regenera un nuevo refresh token y su hash correspondiente.
+ * @returns {Promise<{ refreshToken: string, refreshTokenHash: string, refreshTokenExpiresAt: string }>}
+ */
 async function createRefreshToken() {
   const refreshToken = crypto.randomBytes(40).toString("hex");
   const ahora = new Date();
@@ -171,6 +183,13 @@ async function createRefreshToken() {
   return { refreshToken, refreshTokenHash, refreshTokenExpiresAt };
 }
 
+
+/**
+ * Crea un token de acceso JWT para el usuario autenticado.
+ * @param {Object} usuario_db
+ * @param {string} usuario_db._id
+ * @returns {Promise<{ accessToken: string }>}
+ */
 async function createToken(usuario_db) {
   const payLoad = {
     sub: usuario_db._id,

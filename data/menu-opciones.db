@@ -16,3 +16,4 @@
 {"_id":"52","parent":"0","depth":1,"name":"Cuenta Betterware","numContents":2,"numContentsDescendants":2,"slug":"invita-y-gana/cuenta-betterware","order":0,"culture":"es-US","isActive":true,"actionType":"obtener-contenidos","icon":"fa-solid fa-house"}
 {"_id":"53","parent":"0","depth":1,"name":"Cuenta Broxel","numContents":2,"numContentsDescendants":2,"slug":"invita-y-gana/cuenta-broxel","order":1,"culture":"es-US","isActive":true,"campaign":"Cuenta Broxel Dev","actionType":"show-get-code","icon":"fa-solid fa-credit-card"}
 {"_id":"54","parent":"0","depth":1,"name":"Invita y gana","numContents":2,"numContentsDescendants":4,"slug":"invita-y-gana","order":17,"culture":"es-US","isActive":false}
+{"_id":"55","parent":"23","depth":6,"name":"Telcel","numContents":0,"numContentsDescendants":0,"slug":"gooft","order":0,"culture":"es-MX","isActive":true}
