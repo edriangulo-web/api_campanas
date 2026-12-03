@@ -1,10 +1,13 @@
 const jwt = require('jsonwebtoken');
+const logger = require("../config/logger");
+
 const authenticationToken = (req, res, next) => {
     const authHeader = req.headers['authorization'];
-
+    logger.info(`[Auth]: ${req.method} ${req.originalUrl}`);
     const token =  authHeader && authHeader.split(' ')[1];
 
     if(!token){
+        logger.warn(`[Auth]: ${req.method} ${req.originalUrl} - Token no proporcionado`);
         return res.status(401).json({
             error: 'Acceso no autorizado: Token no proporcionado'
         });
@@ -17,6 +20,7 @@ const authenticationToken = (req, res, next) => {
         next();
 
     }catch(error){
+        logger.warn(`[Auth]: ${req.method} ${req.originalUrl} - ${error.message}`);
         if(error.name === 'TokenExpiredError'){
             return res.status(401).json({error: 'Sesión expirada: El token ha vencido'});
         }

@@ -1,3 +1,5 @@
+const logger = require("../config/logger");
+
 const { ZodError } = require("zod");
 
 const validate =
@@ -9,6 +11,7 @@ const validate =
       req[source] = validData;
       return next();
     } catch (error) {
+      logger.warn(`[Validate]: ${req.method} ${req.originalUrl} - Error de validación: ${error.message}`);
       if (error instanceof ZodError) {
         return res.status(400).json({
           error: "Error de validación en la solicitud",

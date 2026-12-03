@@ -1,8 +1,9 @@
 // # Middleware centralizado de errores (500, URIError, etc.)
 const isProduction = process.env.NODE_ENV;
+const logger = require("../config/logger");
 
 const errorHandler = (error, req, res, next) => {
-  console.error(`[Error]: ${req.method} ${req.originalUrl}:`, error);
+  logger.error(`[Error]: ${req.method} ${req.originalUrl}:`, error);
 
   // Si ya se enviaron las cabeceras al cliente, delega a Express y detiene la ejecución
   if (res.headersSent) {

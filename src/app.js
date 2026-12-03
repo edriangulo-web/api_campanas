@@ -9,6 +9,8 @@ const menuRoutes = require("./routes/menuRoutes");
 const campanaRoutes = require("./routes/campanaRoutes");
 const authRoutes = require("./routes/authRoutes");
 const noSqlSanitizer = require("./middlewares/noSqlInjection");
+const logger = require("./config/logger");
+const requestLogger  = require("./middlewares/requestLogger");
 
 const app = express();
 
@@ -57,13 +59,18 @@ app.use(
 
 app.use(noSqlSanitizer);
 
+app.use(requestLogger);
+
 // 3. Montaje de rutas de la feature
 app.use("/api/menu-opciones", menuRoutes);
 app.use("/api/campanas", campanaRoutes);
 app.use("/api/auth", authRoutes);
 
+
+
 // 4. Manejador para rutas inexistentes (404)
 app.use((req, res) => {
+  logger.warn(`[404]: ${req.method} ${req.originalUrl} - Endpoint no encontrado`);
   res.status(404).json({ error: "Endpoint no encontrado" });
 });
 

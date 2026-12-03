@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "C:\\Users\\edri.angulo\\Documents\\Proyectos\\NodeJS\\mi-proyecto-nedb\\logs\\.bd06ab3ecfaf585bb2927f1995606d7bf84efbae-audit.json",
+    "files": [
+        {
+            "date": 1796313852077,
+            "name": "C:\\Users\\edri.angulo\\Documents\\Proyectos\\NodeJS\\mi-proyecto-nedb\\logs\\api-2026-12-03.log",
+            "hash": "8d9e96290f604eb3fc3742d308e52e09304a45b88cfa4aac37676699ce5b6a98"
+        }
+    ],
+    "hashType": "sha256"
+}

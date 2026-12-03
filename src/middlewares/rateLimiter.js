@@ -1,3 +1,5 @@
+
+
 const rateLimit = require('express-rate-limit');
 
 // 1. Limitador general para todas las rutas

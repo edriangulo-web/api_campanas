@@ -1,3 +1,5 @@
+const logger = require("../config/logger");
+
 const cleanData = (data) => {
     if(data instanceof Array){
         for(let i = 0; i < data.length; i++){
@@ -7,7 +9,7 @@ const cleanData = (data) => {
     else if(data !== null && typeof data  === 'object'){
         for(const key of Object.keys(data)){
             if(key.startsWith('$') || key.includes('.')){
-                console.warn(`[Seguridad] Operador NoSQL neutralizado ${key}`);
+                logger.warn(`[Seguridad] Operador NoSQL neutralizado ${key}`);
 
                 const cleanKey = key.replace(/^\$/, '_').replace(/\./g, '_');
                 data[cleanKey] = data[key];
