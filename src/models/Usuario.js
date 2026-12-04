@@ -1,6 +1,9 @@
 const Datastore = require("@seald-io/nedb");
 const argon2 = require("argon2");
+const validarFechaOpcional = require("../helpers/fechas");
 
+
+/** @type {import('nedb')} */
 const db = new Datastore({ filename: "./data/usuarios.db", autoload: true });
 
 // Índices únicos a nivel NeDB
@@ -12,23 +15,7 @@ const fechaRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
 const ipRegex =
   /^(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)$|^([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$|^::1$/;
 
-// Helper pequeño para validar fechas opcionales (null, "" o ISO válido)
-function validarFechaOpcional(valor, campo, index) {
-  if (valor !== null && valor !== undefined && typeof valor !== "string") {
-    throw new TypeError(
-      `El [${campo}] en la posicion ${index} debe ser una fecha ISO o null`,
-    );
-  }
-  if (
-    typeof valor === "string" &&
-    valor.trim() !== "" &&
-    !fechaRegex.test(valor)
-  ) {
-    throw new TypeError(
-      `El [${campo}] en la posicion ${index} no tiene el formato ISO valido`,
-    );
-  }
-}
+
 
 async function mapUsuarios(usuarios) {
   const listaUsuarios = Array.isArray(usuarios) ? usuarios : [usuarios];
@@ -262,7 +249,7 @@ async function validarUsuario(usuario, password) {
 
 async function actualizarSesionLogin(id, datosSesion) {
   const respuesta = await db.updateAsync(
-    {_id: id},
+    { _id: id },
     {
       $set: {
         refreshTokenHash: datosSesion.refreshTokenHash,
@@ -270,16 +257,19 @@ async function actualizarSesionLogin(id, datosSesion) {
         failedLoginAttempts: 0,
         lockUntil: null,
         lastLoginAt: datosSesion.lastLoginAt,
-        updatedAt: datosSesion.lastLoginAt
-      }
-    }
+        updatedAt: datosSesion.lastLoginAt,
+      },
+    },
   );
 
   return respuesta.numAffected >= 1 ? true : false;
 }
 
-async function consultarSesionLogin(session){
-  const usuario = await db.findOneAsync({ _id: session.sub, tokenVersion: session.tokenVersion });
+async function consultarSesionLogin(session) {
+  const usuario = await db.findOneAsync({
+    _id: session.sub,
+    tokenVersion: session.tokenVersion,
+  });
   return usuario;
 }
 
@@ -288,5 +278,5 @@ module.exports = {
   reemplazarUsuarios,
   validarUsuario,
   actualizarSesionLogin,
-  consultarSesionLogin
+  consultarSesionLogin,
 };

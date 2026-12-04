@@ -1,5 +1,6 @@
 const Datastore = require('@seald-io/nedb');
 
+/** @type {import('nedb')} */
 const db = new Datastore({
   filename: './data/campanas.db',
   autoload: true

@@ -9,3 +9,28 @@
 2026-12-03 11:02:25 [INFO] [Info]: GET /api/campanas -> 200 (2ms) - Usuario: anonimo
 2026-12-03 11:03:33 [INFO] [Info]: POST /api/auth/login -> 200 (61ms) - Usuario: anonimo
 2026-12-03 11:03:36 [INFO] [Info]: GET /api/menu-opciones -> 200 (1ms) - Usuario: anonimo
+2026-12-03 17:30:01 [INFO] API disponible en http://localhost:3000
+2026-12-03 17:30:39 [INFO] [Info]: POST /api/auth/refresh_token -> 200 (11ms) - Usuario: anonimo
+2026-12-03 17:30:40 [ERROR] Error: Refresh token inválido o no coincide con el almacenado en la base de datos
+    at Object.refreshToken (C:\Users\edri.angulo\Documents\Proyectos\NodeJS\mi-proyecto-nedb\src\services\authService.js:119:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async refreshToken (C:\Users\edri.angulo\Documents\Proyectos\NodeJS\mi-proyecto-nedb\src\controllers\authController.js:33:28)
+2026-12-03 17:30:40 [ERROR] [Error]: POST /api/auth/refresh_token -> 500 (4ms) - Usuario: anonimo
+2026-12-03 17:30:40 [INFO] [Info]: GET /api/menu-opciones?culture=en-US -> 200 (1ms) - Usuario: anonimo
+2026-12-03 17:30:40 [INFO] [Info]: GET /api/campanas -> 200 (1ms) - Usuario: anonimo
+2026-12-03 17:30:55 [INFO] [Info]: GET /api/menu-opciones?culture=en-US -> 200 (1ms) - Usuario: anonimo
+2026-12-03 17:30:55 [INFO] [Info]: GET /api/menu-opciones?culture=en-US -> 200 (1ms) - Usuario: anonimo
+2026-12-03 17:30:55 [INFO] [Info]: GET /api/campanas -> 200 (2ms) - Usuario: anonimo
+2026-12-03 17:30:55 [INFO] [Info]: GET /api/campanas -> 200 (1ms) - Usuario: anonimo
+2026-12-03 17:30:58 [ERROR] Error: Refresh token inválido o no coincide con el almacenado en la base de datos
+    at Object.refreshToken (C:\Users\edri.angulo\Documents\Proyectos\NodeJS\mi-proyecto-nedb\src\services\authService.js:119:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async refreshToken (C:\Users\edri.angulo\Documents\Proyectos\NodeJS\mi-proyecto-nedb\src\controllers\authController.js:33:28)
+2026-12-03 17:30:58 [ERROR] [Error]: POST /api/auth/refresh_token -> 500 (3ms) - Usuario: anonimo
+2026-12-03 17:30:59 [INFO] [Info]: GET /api/menu-opciones?culture=es-MX -> 200 (2ms) - Usuario: anonimo
+2026-12-03 17:30:59 [INFO] [Info]: GET /api/campanas -> 200 (1ms) - Usuario: anonimo
+2026-12-03 17:31:00 [INFO] [Info]: GET /api/menu-opciones?culture=es-MX -> 200 (1ms) - Usuario: anonimo
+2026-12-03 17:31:00 [INFO] [Info]: GET /api/menu-opciones?culture=es-MX -> 200 (1ms) - Usuario: anonimo
+2026-12-03 17:31:00 [INFO] [Info]: GET /api/campanas -> 200 (1ms) - Usuario: anonimo
+2026-12-03 17:31:00 [INFO] [Info]: GET /api/campanas -> 200 (1ms) - Usuario: anonimo
+2026-12-03 17:31:06 [INFO] [Info]: GET /api/campanas -> 200 (1ms) - Usuario: anonimo

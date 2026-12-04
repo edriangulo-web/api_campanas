@@ -2,6 +2,7 @@
 
 const Datastore = require("@seald-io/nedb");
 
+/** @type {import('nedb')} */
 const db = new Datastore({
   filename: "./data/menu-opciones.db",
   autoload: true,

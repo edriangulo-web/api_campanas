@@ -3,6 +3,7 @@ const campanaController = require("../controllers/campanaController");
 const { strictRateLimiter } = require("../middlewares/rateLimiter");
 const authenticationToken = require("../middlewares/auth");
 const authorize = require("../middlewares/authorize");
+
 const router = Router();
 
 // // Exige token JWT a todas las rutas de este router

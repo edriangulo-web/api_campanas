@@ -3,8 +3,8 @@ const menuService = require("../services/menuService");
 
 /**
  * Obtiene las opciones de menú aplicando filtros opcionales recibidos por Query Params.
- * Ejemplo: /api/menu-opciones?idCategory=23&culture=es-MX&depth=1
- */
+ * Ejemplo: /api/menu-opciones?idCategory=23&culture=es-MX&depth=1 
+ */ 
 const obtenerMenu = async (req, res, next) => {
   try {
     const {
